@@ -1,0 +1,394 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #000430;
+    --secondaryBackground: #171c48;
+    --text: #ffffff;
+    --purple: #828dff;
+    --teal: #24feee;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    /* Ensure the whole page has some breathing space on phones */
+
+    padding: 10px;
+
+
+}
+
+h1 {
+    font-weight: 600;
+    color: #f0f0f0;
+}
+
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 120px;
+    margin: 120px auto 0 auto;
+    max-width: 500px;
+
+
+}
+
+.start-container {
+    /* background-color: var(--teal); */
+    padding: 30px;
+    border-radius: 25px;
+    border: 2px solid var(--purple);
+    /* Fixed 'soild' and 'purle' */
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    /* background: linear-gradient(135deg, #828dff, #24feee); */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.start-container:hover {
+
+    box-shadow: 0 4px 8px rgba(36, 254, 238, 0.5);
+}
+
+.details {
+    width: 100%;
+}
+
+#progressBar {
+    width: 100%;
+    height: 10px;
+    background-color: var(--secondaryBackground);
+    margin-top: 20px;
+    border-radius: 5px;
+
+}
+
+#progress {
+    width: 0%;
+    height: 10px;
+    background-color: var(--teal);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+
+/* Only animate when class is added */
+#progress.animate-progress {
+    background: linear-gradient(90deg, #24feee, #828dff, #24feee);
+    background-size: 200% 100%;
+    animation: moveGradient 2s linear infinite;
+}
+
+@keyframes moveGradient {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+
+/* Animation keyframes */
+@keyframes movePattern {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 50px 50px;
+    }
+}
+
+#number {
+    width: 100px;
+    height: 100px;
+    background-color: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: bold;
+     background: linear-gradient(135deg, #828dff, #24feee);
+    /* transition: transform 0.2s ease, box-shadow 0.2s ease; */ */
+
+}
+
+#number:hover {
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 10px rgba(36, 254, 238, 0.5);
+}
+
+form {
+    margin-top: 60px;
+    width: 100%;
+    display: flex;
+    gap: 10px;
+
+
+}
+
+input {
+    flex: 1;
+    padding: 16px;
+    background: var(--secondaryBackground);
+    border: 1px solid var(--purple);
+    border-radius: 10px;
+    outline: none;
+    color: var(--text);
+
+}
+
+button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--purple);
+    color: var(--text);
+    font-size: 30px;
+    font-weight: bold;
+    outline: none;
+    border: none;
+    background: linear-gradient(135deg, #828dff, #24feee);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 15px rgba(36, 254, 238, 0.5);
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+    width: 100%;
+    list-style: none;
+
+}
+
+.taskItem {
+    width: 100%;
+    display: flex;
+    background-color: var(--secondaryBackground);
+    padding: 10px;
+    border-radius: 10px;
+    justify-content: space-between;
+    align-items: center;
+    transform: scale(1.02);
+    background: rgba(130, 141, 255, 0.1);
+    transition: 0.2s ease;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+
+}
+
+.task input {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #828dff, #24feee);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task input:hover {
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 10px rgba(36, 254, 238, 0.5);
+}
+
+.task input[type="checkbox"] {
+    accent-color: #24feee;
+    width: 22px;
+    height: 22px;
+}
+
+.taskItem img {
+    width: 24px;
+    height: 24px;
+    margin: 0 10px;
+    cursor: pointer;
+}
+
+
+/* ------------ Mobile Phone Styles (≤ 480px) ------------ */
+@media (max-width: 480px) {
+
+    .start-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+        gap: 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    #number {
+        width: 60px;
+        height: 60px;
+        font-size: 18px;
+    }
+
+    form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    input {
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        height: 45px;
+        border-radius: 10px;
+        font-size: 22px;
+    }
+
+    .taskItem {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .task p {
+        font-size: 15px;
+        word-break: break-word;
+    }
+
+    .icons {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+    }
+
+    .icons img {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 95%;
+        margin-top: 40px;
+    }
+
+}
+
+
+/* ------------ Laptop / Large Screens (≥ 1024px) ------------ */
+/* @media (min-width: 1024px) {
+
+    .container {
+        max-width: 800px;
+    }
+
+    .start-container {
+        padding: 40px;
+    }
+
+    input {
+        font-size: 18px;
+    }
+
+    button {
+        width: 60px;
+        height: 60px;
+        font-size: 32px;
+    }
+} */
+
+
+
+/* ------------ Tablet / iPad Styles (481px - 1023px) ------------ */
+@media (min-width: 481px) and (max-width: 1023px) {
+
+    /* .container {
+        max-width: 650px;
+        margin-top: 80px;
+    } */
+
+    .start-container {
+        padding: 40px;
+        gap: 40px;
+    }
+
+    #number {
+        width: 80px;
+        height: 80px;
+        font-size: 26px;
+    }
+
+    form {
+        gap: 12px;
+    }
+
+    input {
+        font-size: 17px;
+        padding: 20px;
+    }
+
+    button {
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+    }
+
+    .taskItem {
+        padding: 20px;
+    }
+
+    .task p {
+        font-size: 17px;
+    }
+
+    .taskItem img {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 95%;
+        margin-top: 40px;
+    }
+
+}
